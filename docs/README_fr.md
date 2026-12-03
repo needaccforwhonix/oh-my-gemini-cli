@@ -1,6 +1,6 @@
 # oh-my-antigravity (OmA)
 
-[![Version](https://img.shields.io/badge/version-1.2.0-0d8a83)](history.md)
+[![Version](https://img.shields.io/badge/version-1.2.1-0d8a83)](history.md)
 [![Checks](https://img.shields.io/github/actions/workflow/status/Joonghyun-Lee-Frieren/oh-my-antigravity/version-check.yml?branch=main&label=checks)](https://github.com/Joonghyun-Lee-Frieren/oh-my-antigravity/actions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](../LICENSE)
 
@@ -42,6 +42,10 @@ d’autorisations ou de preuves peut aboutir à `blocked` ou `unknown` ; une ré
 Consultez le [guide du workflow protégé](guide/guarded-workflow.md) pour les commandes exactes du
 contrôleur, les exemples JSON, la récupération et les limites des protections.
 
+## Nouveautés de la v1.2.1
+
+Le catalogue suit le guide Gemini et inclut Orchestrator (Neon) et Orchestrator (Carbon). Un contrôle préalable bloque les modèles non autorisés. Les protections du workflow v1.2.0 sont conservées.
+
 ## Nouveautés de la v1.2.0
 
 Les scripts de validation et les fichiers déclarés dans les `inputs` des vérifications
@@ -80,23 +84,18 @@ Consultez les [schémas et exemples](guide/session-continuity.md).
 
 ## Modèles
 
-Les recommandations proviennent de [config/models.json](../config/models.json), confronté à la
-[disponibilité officielle des modèles](https://antigravity.google/docs/models) le 2026-10-16.
+Le catalogue suit le [guide des modèles Gemini](https://aistudio.google.com/docs/choosing-a-model) ; la [documentation Antigravity](https://antigravity.google/docs/models) décrit la disponibilité CLI. Vérifié le 2026-11-20.
 
-| Rôle | Profil Balanced | Profil Flash |
-| --- | --- | --- |
-| Conception et planification | `gemini-4-argon-high` | `gemini-3.8-flash-high` |
-| Implémentation | `gemini-3.8-flash-medium` | `gemini-3.8-flash-medium` |
-| Tâches rapides | `gemini-3.8-flash-low` | `gemini-3.8-flash-low` |
-| Revue et vérification | `gemini-4-argon-high` | `gemini-3.8-flash-high` |
+| Rôle | Neon | Carbon | Balanced / Hydrogen |
+| --- | --- | --- | --- |
+| Conception et planification | `gemini-4-neon-high` | `gemini-4-carbon-high` | `gemini-4-hydrogen-high` |
+| Implémentation | `gemini-4-hydrogen-medium` | `gemini-4-hydrogen-medium` | `gemini-4-hydrogen-medium` |
+| Tâches rapides | `gemini-4-hydrogen-low` | `gemini-4-hydrogen-low` | `gemini-4-hydrogen-low` |
+| Revue et vérification | `gemini-4-neon-high` | `gemini-4-carbon-high` | `gemini-4-hydrogen-high` |
 
-Consultez `agy models` pour votre compte et choisissez avec `agy --model <id>` ou le sélecteur du
-runtime. Les sous-agents utilisent `model: inherit`. `/oma-model` explique les profils ; `auto`
-conserve le modèle sélectionné dans le runtime et `custom` exige de définir les quatre rôles.
-Les profils sont des recommandations, sans changement automatique de modèle : le contrat des hooks
-natifs ne prévoit aucune sortie permettant de remplacer le modèle. Si Argon est indisponible,
-choisissez explicitement le profil Flash. D’anciens modèles d’entreprise peuvent rester disponibles,
-mais ils ne figurent pas dans les valeurs par défaut distribuées.
+Les modèles généraux autorisés sont Gemini 4 Neon, Carbon, Hydrogen et Gemini 3.5 Flash-Lite. Le guide recommande Flash-Lite pour le texte via API ; sa disponibilité dans Antigravity CLI n'est pas vérifiée, donc aucun profil CLI ne l'utilise. Les modèles API spécialisés ne sont pas des modèles généraux pour agents CLI. Vérifiez `agy models` et les conditions du compte avant de choisir.
+
+Les options natives `agy --model "Orchestrator (Neon)"` et `agy --model "Orchestrator (Carbon)"` associent le planificateur choisi à Hydrogen avec un effort fixe. Le plugin bloque avant invocation les modèles non autorisés ou non identifiés, y compris Orchestrator (Argon). Ce contrôle ne s'applique que lorsque le plugin et le hook sont actifs ; il ne modifie pas le sélecteur CLI. Choisissez un modèle autorisé et disponible avec `/model` ou `agy --model <id>`. Les sous-agents héritent du modèle sélectionné. Les profils recommandent des rôles sans changement automatique ; `auto` conserve la sélection et `custom` exige quatre identifiants autorisés.
 
 ## Workflows et rôles
 

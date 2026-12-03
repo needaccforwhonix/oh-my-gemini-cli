@@ -2,6 +2,23 @@
 
 All notable changes to oh-my-antigravity are documented here.
 
+## v1.2.1 - Model policy and Orchestrator (2026-11-20)
+
+- Aligned the approved general model catalog with the Gemini model guide and added native Neon and Carbon Orchestrator selections. Flash-Lite CLI availability remains unverified.
+- PreInvocation now blocks unapproved or unreported model identities while the plugin hook is enabled. Custom lane IDs are checked against the same catalog; profiles do not switch models.
+- Updated the README translations, website, generated skills, and version metadata.
+
+## Unreleased - Gemini 4 Neon (2026-11-19)
+
+- Added Neon with four reasoning levels and a Neon/Hydrogen recommendation profile, preserving the existing balanced profile.
+- Updated model guidance, translated READMEs, and the website with Neon availability and the separate native Orchestrator (Neon) option.
+
+## Unreleased - Gemini 4 model recommendations (2026-11-16)
+
+- Added Carbon and Hydrogen to the model catalog, including Hydrogen's `xhigh` effort.
+- Added Carbon and Hydrogen profiles and updated balanced execution to Hydrogen; the Flash profile remains available.
+- Updated command guidance, generated skills, localized READMEs, and the website. Profiles remain recommendations; native Orchestrator is a separate runtime option.
+
 ## v1.2.0 - Runtime Reading, Repair Groups and Blind Jury (2026-10-19)
 
 ### Added

@@ -1,6 +1,6 @@
 ---
 name: oma-model
-description: "Inspect current Antigravity model recommendations: balanced, flash, auto, or custom."
+description: "Inspect the approved Gemini and Orchestrator model policy."
 ---
 
 Read [the protocol](references/protocol.md) for this command.

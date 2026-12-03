@@ -1,6 +1,6 @@
 # oh-my-antigravity (OmA)
 
-[![Version](https://img.shields.io/badge/version-1.2.0-0d8a83)](docs/history.md)
+[![Version](https://img.shields.io/badge/version-1.2.1-0d8a83)](docs/history.md)
 [![Checks](https://img.shields.io/github/actions/workflow/status/Joonghyun-Lee-Frieren/oh-my-antigravity/version-check.yml?branch=main&label=checks)](https://github.com/Joonghyun-Lee-Frieren/oh-my-antigravity/actions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
@@ -44,6 +44,10 @@ when checks or reviews fail. Missing services, permissions, or evidence can end 
 Read the [guarded workflow guide](docs/guide/guarded-workflow.md) for exact controller
 commands, JSON examples, recovery, and enforcement limits.
 
+## What's new in v1.2.1
+
+The model catalog now follows the Gemini model guide and includes Orchestrator (Neon) and Orchestrator (Carbon). A pre-invocation check blocks models outside the approved list. The existing v1.2.0 workflow safeguards remain in place.
+
 ## What's new in v1.2.0
 
 Validator scripts and declared check `inputs` now have recorded hashes. Changed
@@ -82,22 +86,18 @@ stays unknown. Read [schemas and examples](docs/guide/session-continuity.md).
 
 ## Models
 
-Recommendations come from [config/models.json](config/models.json), checked against
-[official model availability](https://antigravity.google/docs/models) on 2026-10-16.
+The [Gemini model guide](https://aistudio.google.com/docs/choosing-a-model) informs the catalog; [Antigravity model documentation](https://antigravity.google/docs/models) describes CLI availability. Checked 2026-11-20.
 
-| Lane | Balanced profile | Flash profile |
-| --- | --- | --- |
-| Design/planning | `gemini-4-argon-high` | `gemini-3.8-flash-high` |
-| Implementation | `gemini-3.8-flash-medium` | `gemini-3.8-flash-medium` |
-| Quick work | `gemini-3.8-flash-low` | `gemini-3.8-flash-low` |
-| Review/verification | `gemini-4-argon-high` | `gemini-3.8-flash-high` |
+| Lane | Neon | Carbon | Balanced / Hydrogen |
+| --- | --- | --- | --- |
+| Design/planning | `gemini-4-neon-high` | `gemini-4-carbon-high` | `gemini-4-hydrogen-high` |
+| Implementation | `gemini-4-hydrogen-medium` | `gemini-4-hydrogen-medium` | `gemini-4-hydrogen-medium` |
+| Quick work | `gemini-4-hydrogen-low` | `gemini-4-hydrogen-low` | `gemini-4-hydrogen-low` |
+| Review/verification | `gemini-4-neon-high` | `gemini-4-carbon-high` | `gemini-4-hydrogen-high` |
 
-Check `agy models` for your account and choose with `agy --model <id>` or the runtime
-selector. Subagents use `model: inherit`. `/oma-model` explains the profiles;
-`auto` means keep the selected runtime model and `custom` requires all four lanes.
-Profiles are recommendations, not automatic model switching: the native hook contract
-has no model-override output. If Argon is unavailable, explicitly choose the Flash
-profile. Older enterprise models may remain available; they are absent from shipped defaults.
+The approved general models are Gemini 4 Neon, Carbon, Hydrogen, and Gemini 3.5 Flash-Lite. The guide recommends Flash-Lite for API text workloads; its availability in Antigravity CLI is unverified, so no CLI profile assumes it. Specialized API models are not general-purpose CLI agent models. Check `agy models` and account eligibility before selecting a model.
+
+Native `agy --model "Orchestrator (Neon)"` and `agy --model "Orchestrator (Carbon)"` coordinate the named planner with Hydrogen; effort is fixed. The plugin blocks unapproved or missing model identities before invocation, including Orchestrator (Argon). This check applies only while the plugin and hook are enabled; it does not change the CLI model picker. Choose an allowed available model with `/model` or `agy --model <id>`. Subagents inherit the selected runtime model. Profiles recommend lanes; they do not switch models. `auto` inherits the current selection and `custom` requires four approved lane IDs.
 
 ## Workflows and roles
 
